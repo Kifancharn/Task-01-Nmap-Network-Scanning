@@ -1,0 +1,78 @@
+# Nmap Network Scanning – Results
+
+## 1. Scan Information
+
+- **Project:** Basic Network Scanning with Nmap
+- **Date:** 4 December 2026
+- **Operating Environment:** Ubuntu 24.04.1 LTS (WSL2)
+- **Nmap Version:** 7.94SVN
+- **Target IP:** 127.0.0.1 (Localhost)
+- **Host Status:** Up
+
+## 2. Basic Port Scan
+
+**Command:**
+`nmap 127.0.0.1`
+
+**Results:**
+
+| Port | Protocol | State | Service |
+|---|---|---|---|
+| 111 | TCP | Open | rpcbind |
+| 2049 | TCP | Open | nfs |
+
+998 closed TCP ports were reported.
+
+## 3. Service Version Detection
+
+**Command:**
+`nmap -sV 127.0.0.1`
+
+**Results:**
+
+| Port | Service | Detected Version |
+|---|---|---|
+| 111/TCP | rpcbind | 2–4 (RPC #100000) |
+| 2049/TCP | nfs | 3–4 (RPC #100003) |
+
+## 4. Operating System Detection
+
+**Command:**
+`nmap -O 127.0.0.1`
+
+**Result:**
+
+- Host is up.
+- No exact OS match was identified.
+- Nmap generated a TCP/IP fingerprint.
+- OS identification was inconclusive.
+
+The target runs inside Ubuntu 24.04.1 LTS under WSL2. Virtualised networking can affect OS fingerprinting.
+
+## 5. Security Analysis
+
+### Port 111 – RPCbind
+
+- **Purpose:** Maps RPC services to network ports.
+- **Potential Risk:** May expose information about available RPC services.
+- **Recommendation:** Restrict access to trusted systems and disable unnecessary RPC services.
+
+### Port 2049 – NFS
+
+- **Purpose:** Enables network file sharing between systems.
+- **Potential Risk:** Incorrectly configured NFS exports may expose sensitive files.
+- **Recommendation:** Restrict NFS exports, enforce appropriate permissions and limit network access.
+
+## 6. Conclusion
+
+The Nmap assessment successfully identified two open TCP ports on the local WSL2 environment: 111 (rpcbind) and 2049 (NFS).
+
+Service detection identified their RPC protocol versions. OS detection was inconclusive and did not produce an exact operating system match.
+
+Further investigation of RPCbind and NFS configurations is recommended to determine whether these services are necessary and securely configured.
+
+## 7. Ethical Considerations
+
+This assessment was performed against the local machine using the loopback address 127.0.0.1.
+
+Network scanning should only be performed on systems owned by the tester or where explicit authorisation has been granted.
